@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Generated PDF files
+generated/
+
+# VS Code settings
+.vscode/
