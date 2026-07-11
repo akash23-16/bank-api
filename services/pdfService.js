@@ -29,35 +29,37 @@ const generatePDF = async (data) => {
         form.flatten();
 
  // Save PDF
+// Save PDF
 const pdfBytes = await pdfDoc.save();
 
 // Generate unique file name
 const fileName = `AccountOpening_${Date.now()}.pdf`;
 
-// Create generated folder if it doesn't exist
-const generatedDir = path.join(__dirname, "..", "generated");
+// Create generated folder
+const generatedDir = path.join(process.cwd(), "generated");
+
+console.log("Generated Dir:", generatedDir);
 
 if (!fs.existsSync(generatedDir)) {
     fs.mkdirSync(generatedDir, { recursive: true });
+    console.log("Generated folder created.");
 }
 
-// Output path
 const outputPath = path.join(generatedDir, fileName);
 
-// Write PDF
+console.log("Output Path:", outputPath);
+
 fs.writeFileSync(outputPath, pdfBytes);
 
-console.log("PDF saved to:", outputPath);
-console.log("File exists:", fs.existsSync(outputPath));
+console.log("PDF saved successfully.");
 
-// Base URL
 const baseUrl = process.env.BASE_URL;
 
-// Return download URL
 return {
     fileName,
     downloadUrl: `${baseUrl}/generated/${fileName}`
 };
+
 
 // https://bank-api-3h5j.onrender.com <== render url
 
