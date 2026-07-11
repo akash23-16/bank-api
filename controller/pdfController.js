@@ -1,26 +1,29 @@
 const pdfService = require("../services/pdfService");
 
 const generatePDF = async (req, res) => {
-  try {
-    const formData = req.body;
+    try {
+        const formData = req.body;
 
-    const fileUrl = await pdfService.generatePDF(formData);
+        // Generate PDF
+        const result = await pdfService.generatePDF(formData);
 
-    return res.status(200).json({
-      success: true,
-      message: "PDF generated successfully.",
-      downloadUrl: fileUrl,
-    });
-  } catch (error) {
-    console.error(error);
+        return res.status(200).json({
+            success: true,
+            message: "PDF generated successfully.",
+            fileName: result.fileName,
+            downloadUrl: result.downloadUrl
+        });
 
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 };
 
 module.exports = {
-  generatePDF,
+    generatePDF
 };

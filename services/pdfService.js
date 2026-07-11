@@ -28,21 +28,35 @@ const generatePDF = async (data) => {
         // Make PDF non-editable
         form.flatten();
 
-        // Save PDF
-        const pdfBytes = await pdfDoc.save();
-        // Generate unique file name
-        const fileName = `AccountOpening_${Date.now()}.pdf`;
-        // Output path
-        const outputPath = path.join(
-            __dirname,
-            "..",
-            "generated",
-            fileName
-        );
+ // Save PDF
+const pdfBytes = await pdfDoc.save();
 
-        fs.writeFileSync(outputPath, pdfBytes);
+// Generate unique file name
+const fileName = `AccountOpening_${Date.now()}.pdf`;
 
-        return `http://localhost:3000/generated/${fileName}`;
+// Create generated folder if it doesn't exist
+const generatedDir = path.join(__dirname, "..", "generated");
+
+if (!fs.existsSync(generatedDir)) {
+    fs.mkdirSync(generatedDir, { recursive: true });
+}
+
+// Output path
+const outputPath = path.join(generatedDir, fileName);
+
+// Write PDF
+fs.writeFileSync(outputPath, pdfBytes);
+
+// Base URL
+const baseUrl = process.env.BASE_URL;
+
+// Return download URL
+return {
+    fileName,
+    downloadUrl: `${baseUrl}/generated/${fileName}`
+};
+
+// https://bank-api-3h5j.onrender.com <== render url
 
     } catch (error) {
         throw error;

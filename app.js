@@ -1,4 +1,5 @@
 ﻿require("dotenv").config();
+const cors = require("cors");
 
 const express = require("express");
 const path = require("path");
@@ -6,7 +7,7 @@ const path = require("path");
 const pdfRoutes = require("./routes/pdfRoute");
 
 const app = express();
-
+app.use(cors());
 app.use(express.json());
 
 // PDF API
