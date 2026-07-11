@@ -47,6 +47,9 @@ const outputPath = path.join(generatedDir, fileName);
 // Write PDF
 fs.writeFileSync(outputPath, pdfBytes);
 
+console.log("PDF saved to:", outputPath);
+console.log("File exists:", fs.existsSync(outputPath));
+
 // Base URL
 const baseUrl = process.env.BASE_URL;
 
