@@ -3,7 +3,7 @@ const pdfService = require("../services/pdfService");
 const generatePDF = async (req, res) => {
     try {
         const formData = req.body;
-
+        
         // Generate PDF
         const result = await pdfService.generatePDF(formData);
 

@@ -22,46 +22,43 @@ const generatePDF = async (data) => {
         // Get form
         const form = pdfDoc.getForm();
 
-       Object.entries(fieldMapper).forEach(([key, fieldName]) => {
-    form.getTextField(fieldName).setText(data[key] || "");
-});
+        Object.entries(fieldMapper).forEach(([key, fieldName]) => {
+            form.getTextField(fieldName).setText(data[key] || "");
+        });
         // Make PDF non-editable
         form.flatten();
 
- // Save PDF
-// Save PDF
-const pdfBytes = await pdfDoc.save();
+        // Save PDF
+        const pdfBytes = await pdfDoc.save();
 
-// Generate unique file name
-const fileName = `AccountOpening_${Date.now()}.pdf`;
+        // Generate unique file name
+        const fileName = `AccountOpening_${Date.now()}.pdf`;
 
-// Create generated folder
-const generatedDir = path.join(process.cwd(), "generated");
+        // Create generated folder
+        const generatedDir = path.join(process.cwd(), "generated");
 
-console.log("Generated Dir:", generatedDir);
+        console.log("Generated Dir:", generatedDir);
 
-if (!fs.existsSync(generatedDir)) {
-    fs.mkdirSync(generatedDir, { recursive: true });
-    console.log("Generated folder created.");
-}
+        if (!fs.existsSync(generatedDir)) {
+            fs.mkdirSync(generatedDir, { recursive: true });
+            console.log("Generated folder created.");
+        }
 
-const outputPath = path.join(generatedDir, fileName);
+        const outputPath = path.join(generatedDir, fileName);
 
-console.log("Output Path:", outputPath);
+        console.log("Output Path:", outputPath);
 
-fs.writeFileSync(outputPath, pdfBytes);
+        fs.writeFileSync(outputPath, pdfBytes);
 
-console.log("PDF saved successfully.");
+        console.log("PDF saved successfully.");
 
-const baseUrl = process.env.BASE_URL;
+        const baseUrl = process.env.BASE_URL;
 
-return {
-    fileName,
-    downloadUrl: `${baseUrl}/generated/${fileName}`
-};
-
-
-// https://bank-api-3h5j.onrender.com <== render url
+        return {
+            fileName,
+            downloadUrl: `${baseUrl}/generated/${fileName}`
+        };
+        // https://bank-api-3h5j.onrender.com <== render url
 
     } catch (error) {
         throw error;
